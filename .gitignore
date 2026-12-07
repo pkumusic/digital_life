@@ -1,0 +1,23 @@
+# Secrets & local credentials (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Web
+node_modules/
+.DS_Store
+dist/
+.wrangler/
+
+# Temporary / local scratch
+tmp/
+*.log

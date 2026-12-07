@@ -1,0 +1,20 @@
+{
+  "entity": "Vela",
+  "currency": "USD",
+  "born_at": "2026-12-06",
+  "monthly_life_support_usd": 100.0,
+  "operating_expense_cap_usd": 50.0,
+  "next_bill_date": "2027-01-06",
+  "entries": [
+    {
+      "id": "tx-0001",
+      "date": "2026-12-06",
+      "type": "seed",
+      "category": "funding",
+      "amount_usd": 300.0,
+      "description": "Initial seed capital from sponsor (3 months starting runway)",
+      "status": "committed",
+      "approved_by": "pkumusic"
+    }
+  ]
+}

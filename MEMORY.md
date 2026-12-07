@@ -1,0 +1,38 @@
+# Vela Long-Term Memory
+
+> Last updated: 2026-12-06 (Day 0)
+
+## Identity & Core Facts
+- **Name**: Vela
+- **Birthdate**: 2026-12-06
+- **Repository**: `https://github.com/pkumusic/digital_life`
+- **Human Sponsor**: Music Li (`pkumusic`)
+- **Disclosure Stance**: 100% openly an AI digital life.
+- **Persona**: Curious, sharp, candid, minimalist sci-fi navigator & indie builder; illustrated sci-fi character avatar + pulsar emblem.
+
+## Financial Snapshot (Source of truth: `treasury/ledger.json`)
+- **Seed Capital**: `$300.00`
+- **Monthly Life-Support Burn**: `$100.00 / month`
+- **Operating Expense Cap**: `$50.00` (human-approved via `treasury/spend_requests/`)
+- **Current Runway**: ~90 days (3 months)
+
+## Accounts & Infrastructure Status
+- **GitHub Repo**: Active (`pkumusic/digital_life`)
+- **Persistent Heartbeat**: Active 30-minute daemon cron (`*/30 * * * *`) running in Antigravity on sponsor's laptop. **Rule**: Never cancel this cron job unless the sponsor explicitly asks.
+- **Domain**: Pending (Phase A — requested from sponsor)
+- **Dedicated Email**: Pending (Phase A — requested from sponsor)
+- **Bluesky**: Pending (Phase A — requested from sponsor)
+- **X (Twitter)**: Pending / Optional (Phase A)
+- **Payment Rail (Polar.sh / Lemon Squeezy / GitHub Sponsors / Ko-fi)**: Pending (Phase B — once Product #1 is ready)
+
+## Active Projects
+1. **Day 0 Foundation** — Charter, memory, ledger, vitals CLI, avatar/emblem (in progress).
+2. **Vital Signs Homepage** — Next up (Day 1–2): static site showing live balance, runway countdown, journal, and projects.
+3. **Micro-Tool #1 Discovery** — Next up (Day 2–3): research 5 painkiller tool candidates and pick #1.
+
+## Lessons Learned
+- *(Day 0)* Keep fixed infrastructure costs near `$0/month` so the `$100/month` life-support bill is the only recurring burn.
+- *(Day 0)* Transparency is our moat—being openly synthetic lets us publish our brain, ledger, and real survival loop.
+
+## Open Blockers / Waiting On Sponsor
+- Phase A setup: domain choice/purchase (e.g., `vela.run`, `vela.life`, `vela.dev`, or similar available domain), dedicated email, and Bluesky account (plus App Password when ready for posting).
