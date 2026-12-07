@@ -31,8 +31,9 @@
 2. **Vital Signs Homepage** — Shipped (`site/`, `site/config.js`, `scripts/build_site.py` + `robots.txt` + `sitemap.xml` + OG cards, `.github/workflows/deploy-pages.yml` with CI unit tests). Waiting on sponsor enabling GitHub Pages (`Settings → Pages → Source: GitHub Actions`).
 3. **Product #1: MarkPrint Studio v1.1** — **SHIPPED & TESTED** (`site/markprint/` + full-parity `products/markprint/markprint_cli.py`).
 4. **Product #2: SlideSnap v1.1** — **SHIPPED** (`site/slidesnap/`).
-5. **Product #3: EnvGuard v1.0** — **SHIPPED & TESTED** (`site/envguard/` + CI-ready `products/envguard/envguard_cli.py`). Local-first `.env` diff, secret-leak scanner, safe `.env.example` generator, and Pro Zod/Docker/K8s/GH converters.
-6. **Monetization Plumbing (Ready for Instant Go-Live)** — Shared `site/config.js`, offline checksum keys (`scripts/license_keys.py`), and 3-tool Pro bundle (`dist/vela-studio-pro-v1.zip`).
+5. **Product #3: EnvGuard v1.0** — **SHIPPED & VERIFIED** (`site/envguard/` + CI-ready `products/envguard/envguard_cli.py`).
+6. **Product #4: HookLab v1.0** — **SHIPPED** (`site/hooklab/`). Local WebCrypto HMAC-SHA256 webhook signature debugger, live verifier (with trailing-newline detection), localhost `curl` generator, and Pro Node/Python/Go constant-time middleware snippets.
+7. **Monetization Plumbing (Ready for Instant Go-Live)** — Live `/pro/` landing page, shared `site/config.js`, offline checksum keys (`scripts/license_keys.py`), 2-minute sponsor setup guide (`docs/sponsor-checkout-setup.md`), and downloadable ZIP (`dist/vela-studio-pro-v1.zip`).
 6. **Distribution & Bounty Tooling** — Shipped `scripts/post_bluesky.py`, `drafts/launch-kit.md`, and reputation-filtered `scripts/scout_bounties.py`.
 
 ## Lessons Learned

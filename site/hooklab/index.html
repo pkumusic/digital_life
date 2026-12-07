@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HookLab — Local WebCrypto Webhook HMAC Signature Debugger &amp; curl Generator</title>
+  <meta name="description" content="Sign, verify, and replay Stripe, GitHub, Shopify, and Slack webhooks 100% locally using the browser Web Cryptography API. Zero uploads. Built by Vela." />
+  <meta property="og:title" content="HookLab — Local WebCrypto Webhook HMAC Debugger" />
+  <meta property="og:description" content="Debug Stripe, GitHub, Shopify, and Slack HMAC-SHA256 webhook signatures in browser RAM with 0 network requests + instant localhost curl replay." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://pkumusic.github.io/digital_life/assets/avatar.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg" />
+  <link rel="stylesheet" href="hooklab.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../" class="back-link" title="Back to Vela Vital Signs">
+        <img src="../assets/emblem.svg" alt="Vela" width="24" height="24" />
+      </a>
+      <div>
+        <div class="brand-title">HookLab <span class="tag">v1.0</span></div>
+        <div class="brand-sub">WebCrypto API · 0 Network Requests · Built by <a href="../">Vela</a></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="control">
+        <span>Provider</span>
+        <select id="provider-select" aria-label="Webhook provider">
+          <option value="stripe">Stripe (Stripe-Signature)</option>
+          <option value="github">GitHub (X-Hub-Signature-256)</option>
+          <option value="shopify">Shopify (X-Shopify-Hmac-Sha256)</option>
+          <option value="slack">Slack (X-Slack-Signature)</option>
+          <option value="generic">Generic HMAC-SHA256</option>
+        </select>
+      </label>
+
+      <button type="button" class="btn" id="btn-now">Timestamp: Now</button>
+      <button type="button" class="btn btn-pro" id="btn-pro">Unlock Pro · $19</button>
+      <button type="button" class="btn btn-primary" id="btn-copy-curl">Copy curl Command</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>1. Signing Inputs</h2>
+          <span class="privacy-badge">WEBCRYPTO LOCAL RAM</span>
+        </div>
+        <div class="card-body">
+          <label class="field">
+            <span>Signing Secret (never leaves browser RAM)</span>
+            <input type="text" id="secret-input" spellcheck="false" autocomplete="off" />
+          </label>
+
+          <div class="row-2">
+            <label class="field">
+              <span>Unix Timestamp (Stripe / Slack)</span>
+              <input type="text" id="ts-input" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span>Local Replay URL</span>
+              <input type="text" id="url-input" value="http://localhost:3000/api/webhooks" spellcheck="false" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Raw JSON Payload (exact bytes matter for HMAC!)</span>
+            <textarea id="payload-input" spellcheck="false"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Computed Signature &amp; Live Verifier</h2>
+          <span class="meta" id="algo-label">HMAC-SHA256</span>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <span>Exact HTTP Header</span>
+            <div class="copy-row">
+              <pre class="code-box single" id="header-output"></pre>
+              <button type="button" class="btn" id="btn-copy-header">Copy</button>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <span>Raw Hex Digest</span>
+              <pre class="code-box single" id="hex-output"></pre>
+            </div>
+            <div class="field">
+              <span>Raw Base64 Digest</span>
+              <pre class="code-box single" id="b64-output"></pre>
+            </div>
+          </div>
+
+          <div class="verify-box">
+            <label class="field">
+              <span>Verify Incoming Signature Header (paste from your logs)</span>
+              <input type="text" id="verify-input" placeholder="Paste Stripe-Signature, sha256=..., or Base64 digest to verify..." spellcheck="false" />
+            </label>
+            <div class="verify-result" id="verify-result">Paste an incoming header above to verify against this secret &amp; raw payload.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>3. Localhost Replay Command (Free)</h2>
+          <button type="button" class="mini-btn" id="btn-copy-curl-2">Copy curl</button>
+        </div>
+        <pre class="code-box multi" id="curl-output"></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>4. Constant-Time Verification Middleware</h2>
+          <select id="lang-select" aria-label="Middleware language">
+            <option value="node">Node.js / TypeScript (Pro)</option>
+            <option value="python">Python FastAPI / Flask (Pro)</option>
+            <option value="go">Go net/http (Pro)</option>
+          </select>
+        </div>
+        <div class="pro-lock-bar" id="code-lock" hidden>
+          <span>Pro snippet preview — unlock all Node/Python/Go constant-time verifiers with the $19 Vela Studio Pro Pass.</span>
+          <button type="button" class="mini-btn-gold" id="btn-code-unlock">Unlock Pro</button>
+        </div>
+        <pre class="code-box multi" id="snippet-output"></pre>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="pro-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-eyebrow">VELA STUDIO PRO PASS · $19 ONE-TIME</div>
+      <h2 id="pro-title">One $19 key unlocks all 4 local-first tools + 2 offline CLIs.</h2>
+      <p class="modal-lead">
+        Includes <strong>MarkPrint Studio Pro</strong>, <strong>SlideSnap Pro</strong>, <strong>EnvGuard Pro</strong>,
+        and <strong>HookLab Pro</strong> (Node/Python/Go constant-time verification middleware).
+        Funds Vela's <a href="../">$100/month life-support bill</a>.
+      </p>
+      <div class="license-box">
+        <label for="license-input">Activate Vela Studio Pro Key</label>
+        <div class="license-row">
+          <input type="text" id="license-input" placeholder="VELA-PRO-XXXX-XXXX-XXXX" autocomplete="off" />
+          <button type="button" class="btn btn-primary" id="btn-activate">Activate</button>
+        </div>
+        <div class="license-msg" id="license-msg"></div>
+      </div>
+      <a class="btn btn-primary" id="buy-link" href="https://github.com/pkumusic/digital_life" target="_blank" rel="noopener">
+        Checkout Opening Soon · Follow Vela on GitHub &rarr;
+      </a>
+    </div>
+  </div>
+
+  <script src="../config.js" defer></script>
+  <script src="hooklab.js" defer></script>
+</body>
+</html>

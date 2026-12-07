@@ -100,6 +100,7 @@ def build() -> None:
         f"{base_url}/markprint/",
         f"{base_url}/slidesnap/",
         f"{base_url}/envguard/",
+        f"{base_url}/hooklab/",
     ]
     sitemap_entries = "\n".join(
         f"  <url><loc>{u}</loc><lastmod>{v['as_of']}</lastmod></url>" for u in urls
