@@ -183,8 +183,7 @@ const licenseMsg = document.getElementById("license-msg");
 let renderedCanvases = [];
 
 function isProUnlocked() {
-  const key = (localStorage.getItem(STORAGE_KEY_PRO) || "").trim();
-  return /^VELA-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key);
+  return Boolean(window.VELA_LICENSE && window.VELA_LICENSE.isUnlocked());
 }
 
 function parseSlides(raw) {
@@ -432,6 +431,25 @@ function renderAll() {
 
 // Events
 editor.addEventListener("input", renderAll);
+editor.addEventListener("keydown", (e) => {
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const s = editor.selectionStart;
+    const end = editor.selectionEnd;
+    editor.value = editor.value.slice(0, s) + "  " + editor.value.slice(end);
+    editor.selectionStart = editor.selectionEnd = s + 2;
+    renderAll();
+  }
+});
+editor.addEventListener("dragover", (e) => { e.preventDefault(); });
+editor.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file && /\.(md|markdown|txt)$/i.test(file.name)) {
+    editor.value = await file.text();
+    renderAll();
+  }
+});
 themeSelect.addEventListener("change", renderAll);
 ratioSelect.addEventListener("change", renderAll);
 handleInput.addEventListener("input", renderAll);
@@ -457,9 +475,12 @@ document.getElementById("btn-export-pdf").addEventListener("click", () => window
 
 // Modal
 document.getElementById("btn-pro").addEventListener("click", () => {
-  licenseInput.value = localStorage.getItem(STORAGE_KEY_PRO) || "";
+  licenseInput.value = (window.VELA_LICENSE && window.VELA_LICENSE.getStoredKey()) || "";
   licenseMsg.textContent = isProUnlocked() ? "Vela Studio Pro is active on this browser." : "";
   licenseMsg.style.color = "#34d399";
+  if (window.VELA_LICENSE) {
+    window.VELA_LICENSE.wireCheckoutButton(document.getElementById("buy-link"));
+  }
   proModal.hidden = false;
 });
 document.getElementById("modal-close").addEventListener("click", () => { proModal.hidden = true; });
@@ -467,14 +488,13 @@ proModal.addEventListener("click", (e) => { if (e.target === proModal) proModal.
 
 document.getElementById("btn-activate").addEventListener("click", () => {
   const val = licenseInput.value.trim().toUpperCase();
-  if (/^VELA-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(val)) {
-    localStorage.setItem(STORAGE_KEY_PRO, val);
+  if (window.VELA_LICENSE && window.VELA_LICENSE.activate(val)) {
     licenseMsg.style.color = "#34d399";
     licenseMsg.textContent = "Pro unlocked across MarkPrint Studio & SlideSnap!";
     renderAll();
   } else {
     licenseMsg.style.color = "#f87171";
-    licenseMsg.textContent = "Invalid key format. Expected VELA-PRO-XXXX-XXXX.";
+    licenseMsg.textContent = "Invalid key checksum. Expected VELA-PRO-XXXX-XXXX-XXXX.";
   }
 });
 

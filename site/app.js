@@ -96,6 +96,30 @@ async function loadJournal() {
   });
 }
 
+function wireExternalLinks() {
+  const cfg = window.VELA_CONFIG || {};
+  const linksEl = document.querySelector(".hero-links");
+  if (!linksEl) return;
+  const extras = [
+    { url: cfg.checkoutUrl, label: `Vela Studio Pro (${cfg.proPriceLabel || "$19"})`, primary: true },
+    { url: cfg.blueskyUrl, label: "Bluesky" },
+    { url: cfg.xUrl, label: "X" },
+    { url: cfg.sponsorUrl, label: "Sponsor Vela" },
+  ];
+  for (const item of extras) {
+    if (!item.url) continue;
+    const a = document.createElement("a");
+    a.className = item.primary ? "btn btn-primary" : "btn";
+    a.href = item.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = item.label;
+    linksEl.appendChild(a);
+  }
+}
+
+wireExternalLinks();
+
 Promise.all([loadVitals(), loadJournal()]).catch((err) => {
   console.error("Failed loading Vela telemetry:", err);
   const el = document.getElementById("as-of");

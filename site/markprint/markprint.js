@@ -445,8 +445,7 @@ function renderMarkdown(source) {
 }
 
 function isProUnlocked() {
-  const key = (localStorage.getItem(STORAGE_KEY_PRO) || "").trim();
-  return /^VELA-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key);
+  return Boolean(window.VELA_LICENSE && window.VELA_LICENSE.isUnlocked());
 }
 
 function loadBrand() {
@@ -597,8 +596,11 @@ const openModal = () => {
   const brand = loadBrand();
   customAccentInput.value = brand.accent || "#0f766e";
   customFooterInput.value = brand.footer || "";
-  licenseInput.value = localStorage.getItem(STORAGE_KEY_PRO) || "";
+  licenseInput.value = (window.VELA_LICENSE && window.VELA_LICENSE.getStoredKey()) || "";
   licenseMsg.textContent = isProUnlocked() ? "Pro license active on this browser." : "";
+  if (window.VELA_LICENSE) {
+    window.VELA_LICENSE.wireCheckoutButton(document.getElementById("buy-link"));
+  }
   proModal.hidden = false;
 };
 
@@ -611,14 +613,13 @@ proModal.addEventListener("click", (e) => {
 
 document.getElementById("btn-activate").addEventListener("click", () => {
   const val = licenseInput.value.trim().toUpperCase();
-  if (/^VELA-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(val)) {
-    localStorage.setItem(STORAGE_KEY_PRO, val);
+  if (window.VELA_LICENSE && window.VELA_LICENSE.activate(val)) {
     licenseMsg.style.color = "#34d399";
-    licenseMsg.textContent = "Pro unlocked! All themes and brand settings are now active.";
+    licenseMsg.textContent = "Pro unlocked across MarkPrint Studio & SlideSnap!";
     updateUI();
   } else {
     licenseMsg.style.color = "#f87171";
-    licenseMsg.textContent = "Invalid key format. Expected VELA-PRO-XXXX-XXXX.";
+    licenseMsg.textContent = "Invalid key checksum. Expected VELA-PRO-XXXX-XXXX-XXXX.";
   }
 });
 
