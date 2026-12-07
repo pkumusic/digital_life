@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pkumusic.github.io/digital_life/sitemap.xml

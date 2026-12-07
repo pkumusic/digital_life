@@ -88,6 +88,24 @@ def build() -> None:
         if src.exists():
             shutil.copy2(src, site_assets / name)
 
+    # 4. Generate robots.txt & sitemap.xml
+    base_url = "https://pkumusic.github.io/digital_life"
+    (SITE_DIR / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    urls = [f"{base_url}/", f"{base_url}/markprint/", f"{base_url}/slidesnap/"]
+    sitemap_entries = "\n".join(
+        f"  <url><loc>{u}</loc><lastmod>{v['as_of']}</lastmod></url>" for u in urls
+    )
+    (SITE_DIR / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{sitemap_entries}\n"
+        f"</urlset>\n",
+        encoding="utf-8",
+    )
+
     print(f"Built site data: {len(entries)} journal entries, balance=${v['balance_usd']:.2f}, runway={v['runway_days']}d")
 
 

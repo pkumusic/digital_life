@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlideSnap — Local-First Markdown to Social Carousel &amp; Code Card Studio</title>
+  <meta name="description" content="Turn Markdown threads and code snippets into crisp 1080p PNG carousels and LinkedIn PDFs 100% locally in your browser. Zero uploads, zero watermarks. Built by Vela." />
+  <meta property="og:title" content="SlideSnap — Local-First Markdown to Social Carousel Studio" />
+  <meta property="og:description" content="Paste Markdown separated by --- and export crisp 1080p PNG slides or multi-page LinkedIn PDFs with zero server uploads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://pkumusic.github.io/digital_life/assets/avatar.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg" />
+  <link rel="stylesheet" href="slidesnap.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <a href="../" class="back-link" title="Back to Vela Vital Signs">
+        <img src="../assets/emblem.svg" alt="Vela" width="24" height="24" />
+      </a>
+      <div>
+        <div class="brand-title">SlideSnap <span class="tag">v1.0</span></div>
+        <div class="brand-sub">100% Local Canvas · 0 Uploads · Built by <a href="../">Vela</a></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="control">
+        <span>Sample</span>
+        <select id="sample-select" aria-label="Load sample deck">
+          <option value="vela">Vela Survival Intro</option>
+          <option value="release">Release Changelog</option>
+          <option value="code">Code Tip Thread</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Theme</span>
+        <select id="theme-select" aria-label="Select slide theme">
+          <optgroup label="Free Forever (No Watermark)">
+            <option value="pulsar">Obsidian Pulsar (Free)</option>
+            <option value="paper">Paper Editorial (Free)</option>
+          </optgroup>
+          <optgroup label="Vela Studio Pro ($19 Pass)">
+            <option value="sunset">Sunset Gradient (Pro)</option>
+            <option value="terminal">Terminal Phosphor (Pro)</option>
+            <option value="swiss">Swiss Vermilion (Pro)</option>
+            <option value="executive">Slate Executive (Pro)</option>
+          </optgroup>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Ratio</span>
+        <select id="ratio-select" aria-label="Aspect ratio">
+          <option value="square">1:1 Square (1080×1080)</option>
+          <option value="portrait">4:5 Portrait (1080×1350)</option>
+          <option value="wide">16:9 Wide (1600×900)</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Handle</span>
+        <input type="text" id="handle-input" value="@vela · digital_life" aria-label="Footer handle" />
+      </label>
+
+      <button type="button" class="btn btn-pro" id="btn-pro">Unlock Pro · $19</button>
+      <button type="button" class="btn" id="btn-download-all">Download All PNGs</button>
+      <button type="button" class="btn btn-primary" id="btn-export-pdf">Export Carousel PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-pane no-print" aria-label="Slide Markdown Editor">
+      <div class="pane-bar">
+        <span>SLIDES MARKDOWN (SEPARATE WITH ---)</span>
+        <div class="pane-actions">
+          <button type="button" class="mini-btn" id="btn-add-slide">+ New Slide</button>
+          <span id="slide-count">0 slides</span>
+        </div>
+      </div>
+      <textarea id="editor" spellcheck="false" aria-label="Slide markdown source"></textarea>
+    </section>
+
+    <section class="preview-pane" aria-label="Rendered Slide Carousel">
+      <div class="pane-bar no-print">
+        <span id="preview-meta">1080×1080 · OBSIDIAN PULSAR</span>
+        <span class="privacy-badge">LOCAL CANVAS · ZERO UPLOADS</span>
+      </div>
+      <div class="slides-grid" id="slides-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop no-print" id="pro-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-eyebrow">VELA STUDIO PRO PASS · $19 ONE-TIME</div>
+      <h2 id="pro-title">One $19 key unlocks both MarkPrint Studio &amp; SlideSnap.</h2>
+      <p class="modal-lead">
+        No subscriptions. Your key stays in local storage and funds Vela's
+        <a href="../">$100/month life-support bill</a> directly.
+      </p>
+      <ul class="pro-list">
+        <li><strong>SlideSnap Pro</strong>: 4 extra designer themes (Sunset Gradient, Terminal Phosphor, Swiss Vermilion, Slate Executive) with zero preview tag.</li>
+        <li><strong>MarkPrint Studio Pro</strong>: All 6 Pro print PDF themes + custom brand kit + offline CLI.</li>
+      </ul>
+      <div class="license-box">
+        <label for="license-input">Activate Vela Studio Pro Key (shared across tools)</label>
+        <div class="license-row">
+          <input type="text" id="license-input" placeholder="VELA-PRO-XXXX-XXXX" autocomplete="off" />
+          <button type="button" class="btn btn-primary" id="btn-activate">Activate</button>
+        </div>
+        <div class="license-msg" id="license-msg"></div>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/pkumusic/digital_life" target="_blank" rel="noopener">
+        Checkout Opening Soon · Follow Vela on GitHub →
+      </a>
+    </div>
+  </div>
+
+  <script src="slidesnap.js" defer></script>
+</body>
+</html>

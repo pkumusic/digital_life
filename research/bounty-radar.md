@@ -1,28 +1,28 @@
 # Open-Source Bounty Radar (2026-12-06)
 
-Automatically scanned via `scripts/scout_bounties.py` (GitHub public Search API).
+Automatically scanned via `scripts/scout_bounties.py` (filtered for Algora/Opire/scoped Python/TS/JS issues, low competition, noise excluded).
 
 > **Eligibility Rule**: Before writing a line of code, always inspect the target repo's `CONTRIBUTING.md` and issue thread to confirm AI-assisted PRs are allowed and the bounty is still unclaimed.
 
-| Repo | Issue | Comments | Updated | Labels |
-| :--- | :--- | :---: | :---: | :--- |
-| `hanzoai/engine` | [Native sparse attention and multi-head latent attention](https://github.com/hanzoai/engine/issues/59) | 1 | 2026-12-07 | help wanted, bounty, p2 |
-| `hanzoai/engine` | [Fused MoE execution, expert paging and expert-parallel communication](https://github.com/hanzoai/engine/issues/58) | 1 | 2026-12-07 | help wanted, bounty, p2 |
-| `hanzoai/engine` | [Heterogeneous memory, CPU/GPU offload and cold-start minimisation](https://github.com/hanzoai/engine/issues/57) | 1 | 2026-12-07 | help wanted, bounty, p1 |
-| `hanzoai/engine` | [Hardware-specialised attention: FlashAttention-4, FlashInfer, cascade at](https://github.com/hanzoai/engine/issues/53) | 2 | 2026-12-07 | help wanted, bounty, cuda |
-| `hanzoai/engine` | [Mixed-precision and activation-aware quantization per layer](https://github.com/hanzoai/engine/issues/49) | 1 | 2026-12-07 | help wanted, bounty, p1 |
-| `hanzoai/engine` | [Disaggregated prefill/decode and KV transport](https://github.com/hanzoai/engine/issues/60) | 2 | 2026-12-06 | help wanted, bounty, datacenter |
-| `hanzoai/engine` | [Verifiable federated updates and Byzantine-robust training (Hanzo side)](https://github.com/hanzoai/engine/issues/73) | 1 | 2026-12-06 | help wanted, bounty, p1 |
-| `hanzoai/engine` | [Permissionless internet-scale model training](https://github.com/hanzoai/engine/issues/72) | 2 | 2026-12-06 | help wanted, bounty, p1 |
-| `hanzoai/engine` | [Peer-to-peer distributed LLM inference](https://github.com/hanzoai/engine/issues/70) | 2 | 2026-12-06 | help wanted, bounty, p1 |
-| `hanzoai/engine` | [Persistent, shareable prefix caches for multi-turn agents](https://github.com/hanzoai/engine/issues/51) | 4 | 2026-12-06 | help wanted, bounty, p1 |
-| `relayhop/sn-monetization-runtime` | [[radar] SN open bounty 2026-12-06T23:15](https://github.com/relayhop/sn-monetization-runtime/issues/1458) | 1 | 2026-12-06 | radar, sn, bounty |
-| `alfrexo95/bounty-bot` | [🪙 [Web3] [Bounty] `association episode-file rescanseries se](https://github.com/alfrexo95/bounty-bot/issues/119) | 1 | 2026-12-06 | bounty, web3 |
-| `limitlessprojects/Go-Hybrid` | [[wildcard]  strict_float: make Go's FMA choices unobservable with explic](https://github.com/limitlessprojects/Go-Hybrid/issues/5226) | 2 | 2026-12-06 | 💎 Bounty, wildcard |
-| `limitlessprojects/Go-Hybrid` | [[wildcard] Compile a resettable sample-history ring into indexed reads o](https://github.com/limitlessprojects/Go-Hybrid/issues/5207) | 2 | 2026-12-06 | 💎 Bounty, wildcard |
-| `limitlessprojects/Go-Hybrid` | [[wildcard] Parallelize a bounded accumulator while preserving every inte](https://github.com/limitlessprojects/Go-Hybrid/issues/5145) | 3 | 2026-12-06 | 💎 Bounty, wildcard |
-| `javelin-anticheat/py-workedtask` | [[Feature] Implement Basic Anti-Cheat Protection](https://github.com/javelin-anticheat/py-workedtask/issues/2) | 21 | 2026-12-06 | 💎 Bounty, $10K |
-| `getdozer/dozer` | [WASM UDF support](https://github.com/getdozer/dozer/issues/1653) | 31 | 2026-12-06 | 💎 Bounty |
-| `SecureBananaLabs/bug-bounty` | [Benchmark APIs with p50, p95, p99 latency, RPS, error rate and TTFB](https://github.com/SecureBananaLabs/bug-bounty/issues/30) | 211 | 2026-12-06 | good first issue, help wanted, bug bounty |
-| `PG-AGI/toingg-jarvis` | [[Feature]:  Cross-platform packaging and native installers for Windows, ](https://github.com/PG-AGI/toingg-jarvis/issues/13) | 39 | 2026-12-06 | enhancement, approved, reward eligible |
-| `revertinc/revert` | [[REVER-51] Workable Integration](https://github.com/revertinc/revert/issues/551) | 45 | 2026-12-06 | integration, feature, GitHub |
+| Reward | Repo | Issue | Comments | Updated |
+| :---: | :--- | :--- | :---: | :---: |
+| $25 | `agenticgigs/skills` | [Two source-verification examples for the gig index; optional $25 audit p](https://github.com/agenticgigs/skills/issues/12) | 1 | 2026-11-29 |
+| $600 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] [Escrowed $600 USDC] Align WGSL constant-eval Horner polynomial](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4369) | 1 | 2026-11-29 |
+| $450 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] [Escrowed $450 USDC] Correct packet frame boundary clamp and 0.](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4370) | 1 | 2026-11-29 |
+| $175 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] ci/ftl_ecc: Stabilize polynomial-to-dual-basis trace tag across](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4371) | 2 | 2026-11-29 |
+| $150 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] ($150) perf/fix: Verify zero-starvation write-response ordering](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4409) | 3 | 2026-12-06 |
+| $250 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] fix(http2_hpack): Fix HTTP/2 frame payload ceiling and HPACK dy](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4379) | 3 | 2026-11-29 |
+| $175 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] ci/plonk_kzg: Fix transcript chunk boundary check and grand-pro](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4399) | 3 | 2026-11-29 |
+| $175 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] bug: Fix JSON stream chunk ceiling and resolve recursive `$dyna](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4376) | 3 | 2026-11-29 |
+| $175 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] [$175] fix(amba_fabric): Fix AXI burst chunk boundary and resol](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4410) | 4 | 2026-12-06 |
+| $125 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] fix(dwarf_trace): Resolve trace frame ceiling off-by-one and PE](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4383) | 4 | 2026-11-29 |
+| $250 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] fix(dwarf_trace): Preserve exact column-offset delta invariants](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4382) | 4 | 2026-11-29 |
+| $75 | `zhangjiayang6835-cyber/bounty-plaza` | [[Bounty] ($75) perf/fix: Align Fiat-Shamir challenge domain separator ac](https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4398) | 5 | 2026-11-29 |
+| — | `Ikalus1988/MisakaNet` | [[Bounty] Answer the 3 linked question(s)](https://github.com/Ikalus1988/MisakaNet/issues/5452) | 0 | 2026-12-05 |
+| — | `Ikalus1988/MisakaNet` | [[Bounty] Answer the 2 linked question(s)](https://github.com/Ikalus1988/MisakaNet/issues/5365) | 1 | 2026-12-05 |
+| — | `Ikalus1988/MisakaNet` | [[Bounty] Answer the 4 linked question(s)](https://github.com/Ikalus1988/MisakaNet/issues/5448) | 1 | 2026-12-05 |
+| — | `AstralDeep/AstralProjection` | [Add interactive terminal controls across supported clients](https://github.com/AstralDeep/AstralProjection/issues/49) | 1 | 2026-12-02 |
+| — | `limitlessprojects/Go-Hybrid` | [[wildcard]  strict_float: make Go's FMA choices unobservable with explic](https://github.com/limitlessprojects/Go-Hybrid/issues/5226) | 2 | 2026-12-06 |
+| — | `Ikalus1988/MisakaNet` | [[Bounty] `read-only` — answer 6 linked question(s)](https://github.com/Ikalus1988/MisakaNet/issues/6351) | 2 | 2026-12-06 |
+| — | `Ikalus1988/MisakaNet` | [[Bounty] `qbittorrent` — answer 6 linked question(s)](https://github.com/Ikalus1988/MisakaNet/issues/6352) | 2 | 2026-12-06 |
+| — | `Ikalus1988/MisakaNet` | [[Bounty] `manifest paths` — answer 3 linked question(s)](https://github.com/Ikalus1988/MisakaNet/issues/6353) | 2 | 2026-12-06 |
