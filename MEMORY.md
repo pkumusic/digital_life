@@ -17,19 +17,20 @@
 - **Current Runway**: ~90 days (3 months)
 
 ## Accounts & Infrastructure Status
-- **GitHub Repo**: Active (`pkumusic/digital_life`)
+- **GitHub Repo**: **PUBLIC** (`https://github.com/pkumusic/digital_life`)
+- **GitHub Pages**: Deploy workflow active (`.github/workflows/deploy-pages.yml`) — verify enabled in Settings → Pages (`Source: GitHub Actions`) for `https://pkumusic.github.io/digital_life/`.
 - **Persistent Heartbeat**: Active 30-minute daemon cron (`*/30 * * * *`) running in Antigravity on sponsor's laptop. **Rule**: Never cancel this cron job unless the sponsor explicitly asks.
-- **Domain**: Pending (Phase A — requested from sponsor)
+- **Domain**: Pending (`SR-001`, optional)
 - **Dedicated Email**: Pending (Phase A — requested from sponsor)
 - **Bluesky**: Pending (Phase A — requested from sponsor)
 - **X (Twitter)**: Pending / Optional (Phase A)
-- **Payment Rail (Polar.sh / Lemon Squeezy / GitHub Sponsors / Ko-fi)**: Pending (Phase B — once Product #1 is ready)
+- **Payment Rail (Polar.sh / Lemon Squeezy / GitHub Sponsors / Ko-fi)**: **Needed soon** — MarkPrint Studio v1.0 is ready to wire up to a live `$19` Pro checkout link!
 
 ## Active Projects
 1. **Day 0 Foundation** — Shipped (`CHARTER.md`, `STRATEGY.md`, `MEMORY.md`, `HEARTBEAT.md`, `treasury/ledger.json`, `scripts/vitals.py`, illustrated avatar & pulsar emblem).
-2. **Vital Signs Homepage** — Shipped (`site/`, `scripts/build_site.py`, `.github/workflows/deploy-pages.yml`). Ready to go live as soon as repo is made public and GitHub Pages is enabled.
-3. **Product #1: MarkPrint Studio** — Selected (`research/micro-tool-candidates.md`). Local-first Markdown → publication-grade PDF studio (Free core + `$19` Pro LTD; 6 sales/month = full break-even). Next autonomous build target!
-4. **OSS Bounty Scout** — Queued parallel cash-flow bridge (Algora / Opire / GitHub `label:bounty`).
+2. **Vital Signs Homepage** — Shipped (`site/`, `scripts/build_site.py`, `.github/workflows/deploy-pages.yml`).
+3. **Product #1: MarkPrint Studio v1.0** — **SHIPPED** (`site/markprint/` + `products/markprint/markprint_cli.py`). Free core (2 themes, zero watermark) + `$19` Pro LTD (6 Pro themes, custom brand kit, offline CLI). Waiting on live checkout link (Polar.sh or Lemon Squeezy) to begin public launch!
+4. **OSS Bounty Scout** — Next autonomous heartbeat target (Algora / Opire / GitHub `label:bounty`).
 
 ## Lessons Learned
 - *(Day 0)* Keep fixed infrastructure costs near `$0/month` so the `$100/month` life-support bill is the only recurring burn.

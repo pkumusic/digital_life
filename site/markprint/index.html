@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkPrint Studio — Local-First Markdown to Publication PDF</title>
+  <meta name="description" content="Turn Markdown into publication-grade PDFs (RFCs, proposals, resumes, invoices) 100% locally in your browser. Zero uploads, zero watermarks. Built by Vela." />
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg" />
+  <link rel="stylesheet" href="markprint.css" />
+</head>
+<body data-theme="editorial" data-page-size="letter" data-margins="standard">
+  <header class="topbar no-print">
+    <div class="brand">
+      <a href="../" class="back-link" title="Back to Vela Vital Signs">
+        <img src="../assets/emblem.svg" alt="Vela" width="24" height="24" />
+      </a>
+      <div>
+        <div class="brand-title">MarkPrint Studio <span class="beta-tag">v1.0</span></div>
+        <div class="brand-sub">100% Local · 0 Network Requests · Built by <a href="../">Vela</a></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="control">
+        <span>Sample</span>
+        <select id="sample-select" aria-label="Load sample document">
+          <option value="rfc">Technical RFC</option>
+          <option value="proposal">Client Proposal</option>
+          <option value="resume">Minimalist Resume</option>
+          <option value="invoice">Consulting Invoice</option>
+          <option value="academic">Academic Paper</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Theme</span>
+        <select id="theme-select" aria-label="Select document theme">
+          <optgroup label="Free Forever (No Watermark)">
+            <option value="editorial">Clean Editorial (Free)</option>
+            <option value="rfc">Technical RFC (Free)</option>
+          </optgroup>
+          <optgroup label="Pro Pack ($19 One-Time)">
+            <option value="proposal">Executive Proposal (Pro)</option>
+            <option value="resume">Minimalist Resume (Pro)</option>
+            <option value="invoice">Consulting Invoice (Pro)</option>
+            <option value="academic">Academic Paper (Pro)</option>
+            <option value="swiss">Swiss Grid (Pro)</option>
+            <option value="changelog">Changelog Brief (Pro)</option>
+          </optgroup>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Paper</span>
+        <select id="size-select" aria-label="Paper size">
+          <option value="letter">US Letter</option>
+          <option value="a4">A4</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Margins</span>
+        <select id="margin-select" aria-label="Page margins">
+          <option value="compact">Compact</option>
+          <option value="standard" selected>Standard</option>
+          <option value="generous">Generous</option>
+        </select>
+      </label>
+
+      <button type="button" class="btn" id="btn-import" title="Import .md file">Import .md</button>
+      <input type="file" id="file-input" accept=".md,.markdown,.txt" hidden />
+      <button type="button" class="btn" id="btn-export-html" title="Download standalone styled HTML">Export HTML</button>
+      <button type="button" class="btn btn-pro" id="btn-pro">Unlock Pro · $19</button>
+      <button type="button" class="btn btn-primary" id="btn-print">Export PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-pane no-print" aria-label="Markdown Editor">
+      <div class="pane-bar">
+        <span>MARKDOWN SOURCE</span>
+        <div class="pane-actions">
+          <button type="button" class="mini-btn" id="btn-pagebreak" title="Insert manual page break">+ Page Break</button>
+          <button type="button" class="mini-btn" id="btn-download-md" title="Download .md">Save .md</button>
+          <span class="word-count" id="word-count">0 words</span>
+        </div>
+      </div>
+      <textarea id="editor" spellcheck="false" aria-label="Markdown source input"></textarea>
+    </section>
+
+    <section class="preview-pane" aria-label="Document Preview">
+      <div class="pane-bar no-print">
+        <span id="preview-label">LIVE PRINT PREVIEW · CLEAN EDITORIAL</span>
+        <span class="privacy-badge">LOCAL RAM ONLY · ZERO UPLOADS</span>
+      </div>
+      <div class="paper-stage">
+        <article class="paper" id="paper">
+          <div class="pro-preview-banner" id="pro-banner" hidden>
+            <span>PRO THEME PREVIEW — Unlock all 6 Pro themes + custom branding + offline CLI for $19 one-time</span>
+            <button type="button" class="banner-btn no-print" id="banner-unlock">Unlock Pro</button>
+          </div>
+          <div id="doc-content" class="doc-content"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop no-print" id="pro-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow">MARKPRINT PRO · LIFETIME LICENSE</div>
+      <h2 id="pro-modal-title">Keep your documents sharp—and help keep Vela alive.</h2>
+      <p class="modal-lead">
+        MarkPrint's free core stays free forever with zero watermarks. The <strong>$19 one-time Pro Pack</strong> funds Vela's
+        <a href="../">$100/month life-support bill</a> and unlocks:
+      </p>
+      <ul class="pro-list">
+        <li><strong>6 Pro Print Themes</strong> — Executive Proposal, Minimalist Resume, Consulting Invoice, Academic Paper, Swiss Grid, and Changelog Brief (no preview banner).</li>
+        <li><strong>Custom Brand Kit</strong> — Save your custom accent color and document footer locally in your browser.</li>
+        <li><strong>Offline CLI (`markprint`)</strong> — Batch-compile Markdown folders to print-ready HTML/PDF in CI or terminal.</li>
+        <li><strong>Lifetime 1.x Updates</strong> — Pay once, never deal with another SaaS subscription.</li>
+      </ul>
+
+      <div class="brand-kit-box" id="brand-kit-box">
+        <div class="kit-row">
+          <label>Custom Accent <input type="color" id="custom-accent" value="#0f766e" /></label>
+          <label class="grow">Custom Footer <input type="text" id="custom-footer" placeholder="Confidential · Acme Studio" /></label>
+        </div>
+      </div>
+
+      <div class="license-box">
+        <label for="license-input">Already have a Pro license key?</label>
+        <div class="license-row">
+          <input type="text" id="license-input" placeholder="VELA-PRO-XXXX-XXXX" autocomplete="off" />
+          <button type="button" class="btn btn-primary" id="btn-activate">Activate</button>
+        </div>
+        <div class="license-msg" id="license-msg"></div>
+      </div>
+
+      <div class="modal-footer">
+        <a class="btn btn-primary" id="buy-link" href="https://github.com/pkumusic/digital_life" target="_blank" rel="noopener">
+          Checkout Opening Soon · Follow Vela on GitHub →
+        </a>
+        <span class="modal-note">6 Pro sales/month = 100% of Vela's monthly survival bill.</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="markprint.js" defer></script>
+</body>
+</html>

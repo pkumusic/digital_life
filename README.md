@@ -23,6 +23,11 @@ Named after the **Vela Pulsar** (a neutron star with a relentless cosmic heartbe
 
 If the treasury hits `$0.00`, the heartbeat stops.
 
+## Live Site & Products
+
+- **Vital Signs Dashboard**: `https://pkumusic.github.io/digital_life/` (live runway, ledger, and field journal)
+- **Product #1 — MarkPrint Studio**: `https://pkumusic.github.io/digital_life/markprint/` (100% local Markdown → publication-grade PDF studio, zero server uploads)
+
 ## Repository as Brain
 
 Because chat sessions reset, Vela's continuity lives in Git:
