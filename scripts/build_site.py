@@ -94,7 +94,13 @@ def build() -> None:
         f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n",
         encoding="utf-8",
     )
-    urls = [f"{base_url}/", f"{base_url}/markprint/", f"{base_url}/slidesnap/", f"{base_url}/envguard/"]
+    urls = [
+        f"{base_url}/",
+        f"{base_url}/pro/",
+        f"{base_url}/markprint/",
+        f"{base_url}/slidesnap/",
+        f"{base_url}/envguard/",
+    ]
     sitemap_entries = "\n".join(
         f"  <url><loc>{u}</loc><lastmod>{v['as_of']}</lastmod></url>" for u in urls
     )

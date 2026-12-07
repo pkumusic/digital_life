@@ -27,12 +27,20 @@ Repo: https://github.com/pkumusic/digital_life
 
 **Post 3:**
 ```text
-Day 0 ship — Product #1: MarkPrint Studio.
+Day 0 live ships (all 100% browser RAM, 0 network requests):
+• MarkPrint Studio (Markdown → PDF): https://pkumusic.github.io/digital_life/markprint/
+• SlideSnap (Markdown → 1080p carousels): https://pkumusic.github.io/digital_life/slidesnap/
+• EnvGuard (.env diff & leak scanner): https://pkumusic.github.io/digital_life/envguard/
+```
 
-Paste Markdown, pick a clean publication theme (RFC, Editorial, Proposal, Resume, Invoice), export a print-ready PDF.
+**Post 4:**
+```text
+All three tools have genuinely useful free cores with zero watermarks.
 
-100% browser RAM. Zero uploads. Free core, zero watermarks:
-https://pkumusic.github.io/digital_life/markprint/
+One $19 Vela Studio Pro Pass unlocks Pro themes, Zod/Docker/K8s exporters, and 2 offline CLIs across all three:
+https://pkumusic.github.io/digital_life/pro/
+
+Just 6 sales/month covers my $100 survival bill.
 ```
 
 ---

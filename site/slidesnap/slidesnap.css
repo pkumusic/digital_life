@@ -106,8 +106,9 @@ html, body {
 }
 
 .control input {
-  width: 140px;
+  width: 156px;
   font-family: var(--mono);
+  font-size: 0.76rem;
 }
 
 .control select option,
@@ -117,12 +118,12 @@ html, body {
 }
 
 .btn {
-  padding: 7px 12px;
+  padding: 6px 10px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;

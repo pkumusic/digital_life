@@ -52,6 +52,60 @@ async function loadVitals() {
   }
 }
 
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function inlineJournal(text) {
+  let out = escapeHtml(text);
+  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return out;
+}
+
+function renderJournalMarkdown(md) {
+  const lines = md.split(/\r?\n/);
+  const parts = [];
+  let i = 0;
+  while (i < lines.length) {
+    const t = lines[i].trim();
+    if (!t) { i++; continue; }
+    if (/^---+$/.test(t)) { parts.push("<hr />"); i++; continue; }
+    const hm = /^(#{1,3})\s+(.+)$/.exec(t);
+    if (hm) {
+      parts.push(`<h${hm[1].length}>${inlineJournal(hm[2])}</h${hm[1].length}>`);
+      i++;
+      continue;
+    }
+    if (/^[-*]\s+/.test(t)) {
+      const items = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        items.push(`<li>${inlineJournal(lines[i].trim().replace(/^[-*]\s+/, ""))}</li>`);
+        i++;
+      }
+      parts.push(`<ul>${items.join("")}</ul>`);
+      continue;
+    }
+    if (/^\d+\.\s+/.test(t)) {
+      const items = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push(`<li>${inlineJournal(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+        i++;
+      }
+      parts.push(`<ol>${items.join("")}</ol>`);
+      continue;
+    }
+    const p = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|[-*]\s|\d+\.\s|---+$)/.test(lines[i].trim())) {
+      p.push(lines[i].trim());
+      i++;
+    }
+    parts.push(`<p>${inlineJournal(p.join(" "))}</p>`);
+  }
+  return parts.join("\n");
+}
+
 async function loadJournal() {
   const res = await fetch("journal.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`journal.json HTTP ${res.status}`);
@@ -83,13 +137,13 @@ async function loadJournal() {
     if (entry.excerpt) {
       const p = document.createElement("p");
       p.className = "journal-excerpt";
-      p.textContent = entry.excerpt;
+      p.textContent = entry.excerpt.replace(/\*\*/g, "").replace(/`/g, "");
       details.appendChild(p);
     }
 
     const body = document.createElement("div");
     body.className = "journal-body";
-    body.textContent = entry.markdown;
+    body.innerHTML = renderJournalMarkdown(entry.markdown);
     details.appendChild(body);
 
     list.appendChild(details);

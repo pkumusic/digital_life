@@ -198,6 +198,10 @@ textarea {
   border-radius: 4px;
 }
 
+.pro-lock-bar[hidden] {
+  display: none !important;
+}
+
 .pro-lock-bar {
   display: flex;
   justify-content: space-between;

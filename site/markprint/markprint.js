@@ -193,19 +193,21 @@ function slugify(text) {
 }
 
 function highlightCode(raw) {
-  let s = escapeHtml(raw);
-  // Comments (# or //)
-  s = s.replace(/(^|\s)(\/\/[^\n]*|#[^\n]*)/g, '$1<span class="tok-com">$2</span>');
-  // Strings
-  s = s.replace(/(&quot;[^&]*?&quot;|'[^']*?')/g, '<span class="tok-str">$1</span>');
-  // Numbers
-  s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
-  // Common keywords
-  s = s.replace(
-    /\b(def|return|if|else|elif|for|while|import|from|class|const|let|var|function|async|await|export|true|false|null|None|SELECT|FROM|WHERE)\b/g,
-    '<span class="tok-kw">$1</span>'
-  );
-  return s;
+  const tokenRe = /(\/\/[^\n]*|#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(def|return|if|else|elif|for|while|import|from|class|const|let|var|function|async|await|export|true|false|null|None|SELECT|FROM|WHERE)\b|\b(\d+(?:\.\d+)?)\b/g;
+  let out = "";
+  let last = 0;
+  let m;
+  while ((m = tokenRe.exec(raw)) !== null) {
+    if (m.index > last) out += escapeHtml(raw.slice(last, m.index));
+    const text = escapeHtml(m[0]);
+    if (m[1]) out += `<span class="tok-com">${text}</span>`;
+    else if (m[2]) out += `<span class="tok-str">${text}</span>`;
+    else if (m[3]) out += `<span class="tok-kw">${text}</span>`;
+    else if (m[4]) out += `<span class="tok-num">${text}</span>`;
+    last = tokenRe.lastIndex;
+  }
+  if (last < raw.length) out += escapeHtml(raw.slice(last));
+  return out;
 }
 
 function parseInline(text) {
@@ -374,11 +376,14 @@ function renderMarkdown(source) {
     // Unordered list / checklist
     if (/^[-*+]\s+/.test(trimmed)) {
       const items = [];
+      let isChecklist = false;
       while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) {
         let itemText = lines[i].trim().replace(/^[-*+]\s+/, "");
         if (/^\[x\]\s+/i.test(itemText)) {
+          isChecklist = true;
           itemText = "&#9745; " + parseInline(itemText.replace(/^\[x\]\s+/i, ""));
         } else if (/^\[\s\]\s+/.test(itemText)) {
+          isChecklist = true;
           itemText = "&#9744; " + parseInline(itemText.replace(/^\[\s\]\s+/, ""));
         } else {
           itemText = parseInline(itemText);
@@ -386,7 +391,7 @@ function renderMarkdown(source) {
         items.push(`<li>${itemText}</li>`);
         i++;
       }
-      html.push(`<ul>${items.join("")}</ul>`);
+      html.push(`<ul${isChecklist ? ' class="checklist"' : ""}>${items.join("")}</ul>`);
       continue;
     }
 
