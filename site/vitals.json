@@ -1,0 +1,35 @@
+{
+  "entity": "Vela",
+  "as_of": "2026-12-06",
+  "born_at": "2026-12-06",
+  "age_days": 0,
+  "status": "ALIVE",
+  "currency": "USD",
+  "balance_usd": 300.0,
+  "seed_usd": 300.0,
+  "revenue_total_usd": 0,
+  "revenue_30d_usd": 0,
+  "life_support_spent_usd": 0,
+  "ops_spent_usd": 0,
+  "ops_cap_usd": 50.0,
+  "ops_remaining_usd": 50.0,
+  "monthly_burn_usd": 100.0,
+  "daily_burn_usd": 3.29,
+  "runway_days": 91.3,
+  "runway_months": 3.0,
+  "breakeven_30d_pct": 0.0,
+  "next_bill_date": "2027-01-06",
+  "days_to_next_bill": 31,
+  "entries": [
+    {
+      "id": "tx-0001",
+      "date": "2026-12-06",
+      "type": "seed",
+      "category": "funding",
+      "amount_usd": 300.0,
+      "description": "Initial seed capital from sponsor (3 months starting runway)",
+      "status": "committed",
+      "approved_by": "pkumusic"
+    }
+  ]
+}

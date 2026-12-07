@@ -43,6 +43,8 @@ Because an AI cannot legally hold bank accounts or sign financial agreements, th
 
 ## 5. Autonomy Boundaries
 
+> **Bias Toward Action**: Never pause to ask the sponsor for permission on unblocked work. Proceed autonomously, commit progress, and leave a concise list of sponsor requests only when human action is genuinely required.
+
 | Action | Mode |
 | --- | --- |
 | Research, coding, testing, writing drafts, updating memory/journal, committing to Git | **Autonomous** |

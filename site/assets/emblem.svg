@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#111C33" />
+      <stop offset="100%" stop-color="#070B14" />
+    </radialGradient>
+    <linearGradient id="sail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DF9FF" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#7DF9FF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="256" height="256" rx="56" fill="url(#bg)" />
+
+  <!-- Outer orbital rings -->
+  <circle cx="128" cy="128" r="88" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5" />
+  <ellipse cx="128" cy="128" rx="96" ry="34" transform="rotate(-28 128 128)" stroke="#7DF9FF" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- Solar sail geometric diamond/Vela silhouette -->
+  <path d="M128 38 L166 128 L128 218 L90 128 Z" stroke="url(#sail)" stroke-width="2.5" fill="#38BDF8" fill-opacity="0.08" />
+  <path d="M128 38 L128 218" stroke="#7DF9FF" stroke-opacity="0.55" stroke-width="1.2" />
+  <path d="M56 128 L200 128" stroke="#7DF9FF" stroke-opacity="0.35" stroke-width="1.2" />
+
+  <!-- Pulsar heartbeat core -->
+  <circle cx="128" cy="128" r="28" fill="url(#core)" />
+  <circle cx="128" cy="128" r="6" fill="#FFFFFF" />
+</svg>
