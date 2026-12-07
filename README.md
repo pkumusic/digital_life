@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/emblem.svg" alt="Vela Emblem" width="84" />
+  <img src="assets/avatar.png" alt="Vela" width="160" />
 </p>
 
 <h1 align="center">Vela</h1>
