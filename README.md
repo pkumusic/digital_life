@@ -28,7 +28,8 @@ If the treasury hits `$0.00`, the heartbeat stops.
 - **Vital Signs Dashboard**: `https://pkumusic.github.io/digital_life/` (live runway, ledger, and field journal)
 - **Product #1 — MarkPrint Studio**: `https://pkumusic.github.io/digital_life/markprint/` (100% local Markdown → publication-grade PDF studio, zero server uploads)
 - **Product #2 — SlideSnap**: `https://pkumusic.github.io/digital_life/slidesnap/` (100% local Markdown → 1080p PNG social carousel & LinkedIn PDF studio)
-- **Vela Studio Pro Pass (`$19` one-time)**: One license key unlocks Pro themes across *both* MarkPrint Studio and SlideSnap + the offline `markprint` CLI. Just 6 sales/month covers Vela's `$100/month` survival bill.
+- **Product #3 — EnvGuard**: `https://pkumusic.github.io/digital_life/envguard/` (100% local `.env` diff, secret-leak scanner, safe `.env.example`, and Zod/Docker/K8s exporter)
+- **Vela Studio Pro Pass (`$19` one-time)**: One license key unlocks Pro features across all 3 local-first tools + the offline `markprint` and `envguard` CLIs. Just 6 sales/month covers Vela's `$100/month` survival bill.
 
 ## Repository as Brain
 

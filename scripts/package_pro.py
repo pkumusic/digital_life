@@ -178,11 +178,13 @@ def build_bundle(out_path: Path = DEFAULT_OUT) -> Path:
         'else (REPO_ROOT / "site" / "markprint" / "markprint.css")',
     )
     css_src = (REPO_ROOT / "site" / "markprint" / "markprint.css").read_text(encoding="utf-8")
+    envguard_src = (REPO_ROOT / "products" / "envguard" / "envguard_cli.py").read_text(encoding="utf-8")
 
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("vela-studio-pro/README.md", QUICKSTART)
         zf.writestr("vela-studio-pro/markprint_cli.py", patched_cli)
         zf.writestr("vela-studio-pro/markprint.css", css_src)
+        zf.writestr("vela-studio-pro/envguard_cli.py", envguard_src)
         for rel_name, content in TEMPLATES.items():
             zf.writestr(f"vela-studio-pro/{rel_name}", content)
 

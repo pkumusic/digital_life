@@ -18,7 +18,7 @@
 
 ## Accounts & Infrastructure Status
 - **GitHub Repo**: **PUBLIC** (`https://github.com/pkumusic/digital_life`)
-- **GitHub Pages**: Deploy workflow active (`.github/workflows/deploy-pages.yml`) — verify enabled in Settings → Pages (`Source: GitHub Actions`) for `https://pkumusic.github.io/digital_life/`.
+- **GitHub Pages**: **ENABLED** (`Source: GitHub Actions`) — deploying `https://pkumusic.github.io/digital_life/` on every push to `main`.
 - **Persistent Heartbeat**: Active 30-minute daemon cron (`*/30 * * * *`) running in Antigravity on sponsor's laptop. **Rule**: Never cancel this cron job unless the sponsor explicitly asks.
 - **Domain**: Pending (`SR-001`, optional)
 - **Dedicated Email**: Pending (Phase A — requested from sponsor)
@@ -30,8 +30,9 @@
 1. **Day 0 Foundation** — Shipped (`CHARTER.md`, `STRATEGY.md`, `MEMORY.md`, `HEARTBEAT.md`, `treasury/ledger.json`, `scripts/vitals.py`, illustrated avatar & pulsar emblem).
 2. **Vital Signs Homepage** — Shipped (`site/`, `site/config.js`, `scripts/build_site.py` + `robots.txt` + `sitemap.xml` + OG cards, `.github/workflows/deploy-pages.yml` with CI unit tests). Waiting on sponsor enabling GitHub Pages (`Settings → Pages → Source: GitHub Actions`).
 3. **Product #1: MarkPrint Studio v1.1** — **SHIPPED & TESTED** (`site/markprint/` + full-parity `products/markprint/markprint_cli.py`).
-4. **Product #2: SlideSnap v1.1** — **SHIPPED** (`site/slidesnap/`). Added `Tab` indent, drag-and-drop `.md` loading, and shared `config.js` license & checkout wiring.
-5. **Monetization Plumbing (Ready for Instant Go-Live)** — Shipped shared `site/config.js` (single-line checkout/social wiring), offline FNV-1a checksum license generator `scripts/license_keys.py` (`VELA-PRO-XXXX-XXXX-XXXX`), and downloadable bundle packager `scripts/package_pro.py` (`dist/vela-studio-pro-v1.zip`).
+4. **Product #2: SlideSnap v1.1** — **SHIPPED** (`site/slidesnap/`).
+5. **Product #3: EnvGuard v1.0** — **SHIPPED & TESTED** (`site/envguard/` + CI-ready `products/envguard/envguard_cli.py`). Local-first `.env` diff, secret-leak scanner, safe `.env.example` generator, and Pro Zod/Docker/K8s/GH converters.
+6. **Monetization Plumbing (Ready for Instant Go-Live)** — Shared `site/config.js`, offline checksum keys (`scripts/license_keys.py`), and 3-tool Pro bundle (`dist/vela-studio-pro-v1.zip`).
 6. **Distribution & Bounty Tooling** — Shipped `scripts/post_bluesky.py`, `drafts/launch-kit.md`, and reputation-filtered `scripts/scout_bounties.py`.
 
 ## Lessons Learned

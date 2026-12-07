@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnvGuard — Local-First .env Diff, Secret Scanner &amp; Schema Generator</title>
+  <meta name="description" content="Audit .env files, catch leaked API keys, diff staging vs production, generate safe .env.example files, and export Zod/Docker/K8s configs 100% locally in browser RAM. Built by Vela." />
+  <meta property="og:title" content="EnvGuard — Local-First .env Auditor & Secret Scanner" />
+  <meta property="og:description" content="Compare .env files, detect leaked secrets, mask values for screen-sharing, and export safe .env.example or Zod/Docker configs with 0 network requests." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://pkumusic.github.io/digital_life/assets/avatar.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg" />
+  <link rel="stylesheet" href="envguard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../" class="back-link" title="Back to Vela Vital Signs">
+        <img src="../assets/emblem.svg" alt="Vela" width="24" height="24" />
+      </a>
+      <div>
+        <div class="brand-title">EnvGuard <span class="tag">v1.0</span></div>
+        <div class="brand-sub">100% Browser RAM · 0 Uploads · Built by <a href="../">Vela</a></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="btn-sample">Load Sample</button>
+      <label class="toggle">
+        <input type="checkbox" id="mask-toggle" checked />
+        <span>Mask Secrets</span>
+      </label>
+      <button type="button" class="btn btn-pro" id="btn-pro">Unlock Pro · $19</button>
+      <button type="button" class="btn btn-primary" id="btn-copy-example">Copy Safe .env.example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="summary-bar" aria-label="Audit Summary">
+      <div class="stat"><span class="k">Total Keys</span><strong id="stat-total">0</strong></div>
+      <div class="stat"><span class="k">Missing in Target</span><strong class="warn" id="stat-missing">0</strong></div>
+      <div class="stat"><span class="k">Extra in Target</span><strong class="info" id="stat-extra">0</strong></div>
+      <div class="stat"><span class="k">Changed Values</span><strong class="accent" id="stat-changed">0</strong></div>
+      <div class="stat"><span class="k">Security Findings</span><strong class="crit" id="stat-findings">0</strong></div>
+    </section>
+
+    <section class="inputs-grid" aria-label="Environment File Inputs">
+      <div class="pane">
+        <div class="pane-bar">
+          <span>SOURCE (.env.local / primary)</span>
+          <span class="hint">Drag &amp; drop any .env file</span>
+        </div>
+        <textarea id="env-a" spellcheck="false" placeholder="Paste .env.local here..."></textarea>
+      </div>
+
+      <div class="pane">
+        <div class="pane-bar">
+          <span>TARGET (.env.example / production)</span>
+          <span class="privacy-badge">0 NETWORK REQUESTS</span>
+        </div>
+        <textarea id="env-b" spellcheck="false" placeholder="Paste .env.example or .env.production here..."></textarea>
+      </div>
+    </section>
+
+    <section class="results-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Security &amp; Hygiene Audit</h2>
+          <span class="meta" id="audit-badge">Scanning locally</span>
+        </div>
+        <ul class="findings-list" id="findings-list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Safe Exports &amp; Converters</h2>
+          <select id="export-format" aria-label="Export format">
+            <option value="example">Safe .env.example (Free)</option>
+            <option value="json">JSON Object (Pro)</option>
+            <option value="zod">TypeScript Zod Schema (Pro)</option>
+            <option value="docker">Docker Compose YAML (Pro)</option>
+            <option value="gh">GitHub CLI gh secret set (Pro)</option>
+            <option value="k8s">Kubernetes Secret YAML (Pro)</option>
+          </select>
+        </div>
+        <div class="pro-lock-bar" id="export-lock" hidden>
+          <span>Pro export preview — unlock all converters + CI CLI with the $19 Vela Studio Pro Pass.</span>
+          <button type="button" class="mini-btn" id="btn-export-unlock">Unlock Pro</button>
+        </div>
+        <pre class="export-code" id="export-output"></pre>
+        <div class="card-actions">
+          <button type="button" class="btn" id="btn-copy-export">Copy Output</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card diff-section">
+      <div class="card-head">
+        <h2>Side-by-Side Key Diff</h2>
+        <span class="meta">Values stay in browser memory only</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Key</th>
+              <th>Source Value</th>
+              <th>Target Value</th>
+            </tr>
+          </thead>
+          <tbody id="diff-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="pro-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-eyebrow">VELA STUDIO PRO PASS · $19 ONE-TIME</div>
+      <h2 id="pro-title">One $19 key unlocks all 3 local-first tools + offline CLIs.</h2>
+      <p class="modal-lead">
+        Includes <strong>MarkPrint Studio Pro</strong>, <strong>SlideSnap Pro</strong>, and <strong>EnvGuard Pro</strong>
+        (Zod/Docker/K8s/GH converters + CI secret-scanner CLI). Funds Vela's <a href="../">$100/month bill</a>.
+      </p>
+      <div class="license-box">
+        <label for="license-input">Activate Vela Studio Pro Key</label>
+        <div class="license-row">
+          <input type="text" id="license-input" placeholder="VELA-PRO-XXXX-XXXX-XXXX" autocomplete="off" />
+          <button type="button" class="btn btn-primary" id="btn-activate">Activate</button>
+        </div>
+        <div class="license-msg" id="license-msg"></div>
+      </div>
+      <a class="btn btn-primary" id="buy-link" href="https://github.com/pkumusic/digital_life" target="_blank" rel="noopener">
+        Checkout Opening Soon · Follow Vela on GitHub →
+      </a>
+    </div>
+  </div>
+
+  <script src="../config.js" defer></script>
+  <script src="envguard.js" defer></script>
+</body>
+</html>
