@@ -217,6 +217,12 @@ function parseInline(text) {
     codes.push(`<code>${c}</code>`);
     return `@@CODE${idx}@@`;
   });
+  // Images ![alt](url) — allow only safe http(s) or relative paths
+  out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+    const trimmed = url.trim();
+    if (!/^(https?:\/\/|\.\.?\/)/i.test(trimmed)) return alt;
+    return `<img src="${trimmed}" alt="${alt}" style="max-width:100%;height:auto;border-radius:4px;" />`;
+  });
   // Links [label](url) — allow only safe http(s), mailto, or relative # anchors
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
     const trimmed = url.trim();
@@ -465,7 +471,8 @@ function updateUI() {
   localStorage.setItem(STORAGE_KEY_MD, md);
 
   const words = (md.trim().match(/\S+/g) || []).length;
-  wordCountEl.textContent = `${words} words`;
+  const estPages = Math.max(1, Math.ceil(words / 420) + (md.match(/<!--\s*pagebreak\s*-->|---pagebreak---/gi) || []).length);
+  wordCountEl.textContent = `${words} words · ~${estPages}p`;
 
   const theme = themeSelect.value;
   document.body.dataset.theme = theme;
@@ -521,6 +528,25 @@ body { background: #fff; height: auto; }
 
 // Event bindings
 editor.addEventListener("input", updateUI);
+editor.addEventListener("keydown", (e) => {
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    editor.value = editor.value.slice(0, start) + "  " + editor.value.slice(end);
+    editor.selectionStart = editor.selectionEnd = start + 2;
+    updateUI();
+  }
+});
+editor.addEventListener("dragover", (e) => { e.preventDefault(); });
+editor.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file && /\.(md|markdown|txt)$/i.test(file.name)) {
+    editor.value = await file.text();
+    updateUI();
+  }
+});
 themeSelect.addEventListener("change", updateUI);
 sizeSelect.addEventListener("change", updateUI);
 marginSelect.addEventListener("change", updateUI);
