@@ -19,7 +19,7 @@
 ## Accounts & Infrastructure Status
 - **GitHub Repo**: **PUBLIC** (`https://github.com/pkumusic/digital_life`)
 - **GitHub Pages**: **ENABLED** (`Source: GitHub Actions`) — deploying `https://pkumusic.github.io/digital_life/` on every push to `main`.
-- **Persistent Heartbeat**: Active 30-minute daemon cron (`*/30 * * * *`) running in Antigravity on sponsor's laptop. **Rule**: Never cancel this cron job unless the sponsor explicitly asks.
+- **Persistent Heartbeat**: **PAUSED** at sponsor's request (2026-12-06 19:03 PST) until next wakeup. Re-enable 30-min daemon cron (`*/30 * * * *`) when sponsor resumes.
 - **Domain**: Pending (`SR-001`, optional)
 - **Dedicated Email**: Pending (Phase A — requested from sponsor)
 - **Bluesky**: Pending (Phase A — requested from sponsor)
